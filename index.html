@@ -13,7 +13,7 @@
       --muted: #66717a;
       --blue: #2166d8;
       --blue-light: #dce9ff;
-      --amber: #e8a52b;
+      --amber: #9a5a00;
       --amber-light: #fae4b6;
       --green: #147d64;
       --green-light: #ccece2;
@@ -137,37 +137,36 @@
       line-height: 1.65;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 34px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
 
-    .summary-item {
-      padding: 22px 28px 24px;
-      border-right: 1px solid var(--line);
-    }
-
-    .summary-item:last-child {
-      border-right: 0;
-    }
-
-    .summary-number {
-      display: block;
-      margin-bottom: 3px;
-      font-family: var(--serif);
-      font-size: 2.35rem;
-      line-height: 1;
-    }
-
-    .summary-label {
+    .section-nav a {
+      padding: 8px 14px;
       color: var(--muted);
-      font-size: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
+      text-decoration: none;
       text-transform: uppercase;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .section-nav a:hover,
+    .section-nav a:focus-visible {
+      color: var(--paper);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .section-nav a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
     }
 
     .section {
@@ -176,17 +175,7 @@
     }
 
     .section-head {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 36px;
-      align-items: start;
       margin-bottom: 32px;
-    }
-
-    .section-index {
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 1.1rem;
     }
 
     .section h2 {
@@ -202,7 +191,10 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-left: 186px;
+    }
+
+    .credential-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .credential {
@@ -284,18 +276,6 @@
       text-transform: uppercase;
     }
 
-    .credential-icon {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
     .credential h3 {
       max-width: 340px;
       margin: 42px 0 14px;
@@ -355,12 +335,8 @@
         max-width: 560px;
       }
 
-      .section-head {
-        grid-template-columns: 80px 1fr;
-      }
-
-      .credential-grid {
-        margin-left: 116px;
+      .credential-grid--three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -387,38 +363,16 @@
         font-size: clamp(3.4rem, 19vw, 5.6rem);
       }
 
-      .summary {
-        grid-template-columns: 1fr;
-      }
-
-      .summary-item {
-        display: flex;
-        align-items: baseline;
-        gap: 14px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .summary-item:last-child {
-        border-bottom: 0;
-      }
-
-      .summary-number {
-        margin: 0;
-      }
-
       .section {
         padding: 42px 0 50px;
       }
 
-      .section-head {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
       .credential-grid {
         grid-template-columns: 1fr;
-        margin-left: 0;
+      }
+
+      .credential-grid--three {
+        grid-template-columns: 1fr;
       }
 
       .credential {
@@ -450,43 +404,33 @@
         <span class="brand-mark">C</span>
         <span>Credential collection</span>
       </div>
-      <div class="edition">Profiles &amp; certificates</div>
+      <div class="edition">Awards &amp; Certificates</div>
     </header>
 
     <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title">Achievements of <em>Ritesh Kumar Sinha</em></h1>
+      <h1 id="page-title">Achievements &amp; <em>credentials</em></h1>
       <p class="hero-copy">
-        A curated collection of Confluent certificates, Google badges, Credly badges 
-        and GitHub repositories.
+        A curated collection of Confluent certificates, Google and Credly badges, awards and certificates, and GitHub repositories.
       </p>
     </section>
 
-    <section class="summary" aria-label="Collection summary">
-      <div class="summary-item">
-        <span class="summary-number">07</span>
-        <span class="summary-label">Credential links</span>
-      </div>
-      <div class="summary-item">
-        <span class="summary-number">04</span>
-        <span class="summary-label">Platforms</span>
-      </div>
-      <div class="summary-item">
-        <span class="summary-number">02</span>
-        <span class="summary-label">Confluent certificates</span>
-      </div>
-    </section>
+    <nav class="section-nav" aria-label="Credential sections">
+      <a href="#confluent-heading">Confluent</a>
+      <a href="#google-heading">Google</a>
+      <a href="#credly-heading">Credly</a>
+      <a href="#certificates-heading">Awards &amp; Certificates</a>
+      <a href="#github-heading">Repositories</a>
+    </nav>
 
     <section class="section" aria-labelledby="confluent-heading">
       <div class="section-head">
-        <div class="section-index">01 / Confluent</div>
-        <h2 id="confluent-heading">Confluent certificates</h2>
+        <h2 id="confluent-heading">Confluent achievements</h2>
       </div>
-      <div class="credential-grid">
+      <div class="credential-grid credential-grid--three">
         <a class="credential credential--green" href="https://certificates.confluent.io/bbc5255f-fbf9-406b-a449-33d9ab1b9efb#acc.25gChnjV" target="_blank" rel="noopener noreferrer">
           <div>
             <div class="credential-top">
               <span class="credential-type">Confluent certificate</span>
-              <span class="credential-icon" aria-hidden="true">F</span>
             </div>
             <h3>Data Streaming Engineer — Apache Flink</h3>
           </div>
@@ -497,18 +441,26 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">Confluent certificate</span>
-              <span class="credential-icon" aria-hidden="true">F</span>
             </div>
             <h3>Data Streaming Engineer — Foundations</h3>
           </div>
           <span class="credential-action">Open certificate <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="credential credential--green" href="https://github.com/sparkfuture21/dataguard.git" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="credential-top">
+              <span class="credential-type">Hackathon · Confluent AI Day: Streamhouse Edition (APAC) · 3 December 2026</span>
+            </div>
+            <h3>Honorable Mention Recognition — Dataguard</h3>
+          </div>
+          <span class="credential-action">View project <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="google-heading">
       <div class="section-head">
-        <div class="section-index">02 / Google</div>
         <h2 id="google-heading">Google badges</h2>
       </div>
       <div class="credential-grid">
@@ -516,7 +468,6 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">Google Skills</span>
-              <span class="credential-icon" aria-hidden="true">G</span>
             </div>
             <h3>Google Skill Badges</h3>
           </div>
@@ -527,7 +478,6 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">Google Developer</span>
-              <span class="credential-icon" aria-hidden="true">D</span>
             </div>
             <h3>Google Developer Badges</h3>
           </div>
@@ -538,7 +488,6 @@
 
     <section class="section" aria-labelledby="credly-heading">
       <div class="section-head">
-        <div class="section-index">03 / Credly</div>
         <h2 id="credly-heading">Credly badges</h2>
       </div>
       <div class="credential-grid">
@@ -546,7 +495,6 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">Credly</span>
-              <span class="credential-icon" aria-hidden="true">C</span>
             </div>
             <h3>Credly Badges</h3>
           </div>
@@ -557,7 +505,6 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">Credly</span>
-              <span class="credential-icon" aria-hidden="true">O</span>
             </div>
             <h3>Other Badges</h3>
           </div>
@@ -566,9 +513,50 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="certificates-heading">
+      <div class="section-head">
+        <h2 id="certificates-heading">Awards &amp; Certificates</h2>
+      </div>
+      <div class="credential-grid">
+        <a class="credential credential--amber" href="Oracle%20Award.jpg" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>Oracle Award</h3>
+          </div>
+          <span class="credential-action">View document <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="credential credential--amber" href="Altiux%20Appreciation.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>Altiux Appreciation</h3>
+          </div>
+          <span class="credential-action">View document <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="credential credential--amber" href="DSET%20Letter%20of%20recommendation.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>DSET Letter of recommendation</h3>
+          </div>
+          <span class="credential-action">View document <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="credential credential--amber" href="Cloudera%20Developer%20Certification%20-Ritesh%20Sinha.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>Cloudera Developer Certification -Ritesh Sinha</h3>
+          </div>
+          <span class="credential-action">View document <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="credential credential--amber" href="BigData%20Architect%20Certification-%20Ritesh%20Sinha.pdf" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>BigData Architect Certification- Ritesh Sinha</h3>
+          </div>
+          <span class="credential-action">View document <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="github-heading">
       <div class="section-head">
-        <div class="section-index">04 / GitHub</div>
         <h2 id="github-heading">Repositories</h2>
       </div>
       <div class="credential-grid">
@@ -576,7 +564,6 @@
           <div>
             <div class="credential-top">
               <span class="credential-type">GitHub</span>
-              <span class="credential-icon" aria-hidden="true">G</span>
             </div>
             <h3>GitHub Repositories</h3>
           </div>

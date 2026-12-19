@@ -320,6 +320,21 @@
       color: var(--ink);
     }
 
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: baseline;
+      font-style: normal;
+    }
+
+    .footer-contact a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 800px) {
       .hero {
         grid-template-columns: 1fr;
@@ -573,7 +588,13 @@
     </section>
 
     <footer class="footer">
-      <span><strong>Credential collection</strong> · Google, Credly, Confluent &amp; GitHub</span>
+      <address class="footer-contact">
+        <strong>Contact</strong>
+        <span>Ritesh Kumar Sinha</span>
+        <a href="mailto:ritesh.sinha.pro@gmail.com">ritesh.sinha.pro@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ritesh-sinha-pro" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+        <a href="https://github.com/sparkfuture22?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub repositories</a>
+      </address>
       <span>Links open in a new tab</span>
     </footer>
   </main>

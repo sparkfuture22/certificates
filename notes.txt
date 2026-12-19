@@ -1,4 +1,8 @@
+https://sparkfuture22.github.io/certificates/
+https://sparkfuture21-1-77433.web.app
+
 python -m http.server 8000
+
 
 git add .
 git commit -m "added firebase link"

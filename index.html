@@ -296,6 +296,13 @@
       font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .credential-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .credential-action span {
@@ -462,15 +469,22 @@
           <span class="credential-action">Open certificate <span aria-hidden="true">→</span></span>
         </a>
 
-        <a class="credential credential--green" href="https://github.com/sparkfuture21/dataguard.git" target="_blank" rel="noopener noreferrer">
+        <div class="credential credential--green">
           <div>
             <div class="credential-top">
               <span class="credential-type">Hackathon · Confluent AI Day: Streamhouse Edition (APAC) · 3 December 2026</span>
             </div>
             <h3>Honorable Mention Recognition — Dataguard</h3>
           </div>
-          <span class="credential-action">View project <span aria-hidden="true">→</span></span>
-        </a>
+          <div class="credential-actions">
+            <a class="credential-action" href="confluent-hackathon-recognition.png" target="_blank" rel="noopener noreferrer">
+              View recognition <span aria-hidden="true">→</span>
+            </a>
+            <a class="credential-action" href="https://github.com/sparkfuture21/dataguard.git" target="_blank" rel="noopener noreferrer">
+              View project <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
